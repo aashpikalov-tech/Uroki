@@ -404,3 +404,11 @@ const GH_RESULTS_DEFS=[
   setInterval(ghTick,800);
   if(typeof route==="function") route();
 })();
+
+
+/* Дополнительные материалы по биологии. */
+(function(){
+  const script=document.createElement("script");
+  script.src="bio20.js";
+  document.head.appendChild(script);
+})();
