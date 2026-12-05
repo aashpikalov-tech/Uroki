@@ -20,6 +20,13 @@ const POLINA_PERCENT_WORD_PROBLEMS = [
   }
 ];
 
+/* На узком экране поле и кнопка помещаются друг под другом. */
+(function(){
+  const style=document.createElement("style");
+  style.textContent="@media (max-width:600px){#mForm{flex-direction:column}#mInput{min-width:0;width:100%}#mForm .btn{width:100%}}";
+  document.head.appendChild(style);
+})();
+
 (function(){
   const id="math6-percent-word-problems";
   if(ITEMS[id]) return;
