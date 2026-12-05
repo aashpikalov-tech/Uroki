@@ -132,3 +132,10 @@
   if(typeof route==="function")route();
   setTimeout(tick,0);
 })();
+
+/* Дополнительные материалы по математике. */
+(function(){
+  const script=document.createElement("script");
+  script.src="math6-percent.js";
+  document.head.appendChild(script);
+})();
