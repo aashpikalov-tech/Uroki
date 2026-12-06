@@ -1060,10 +1060,11 @@
     mNext=function(){
       oldNext();
       const current=typeof Q!=="undefined"&&mCur?Q[mCur.i]:null;
-      if(current&&current.type==="t"){
+      if(current&&(current.type==="t"||current.type==="n")){
         const input=$("mInput");
-        input.inputMode="text";
-        input.setAttribute("inputmode","text");
+        const mode=current.type==="t"?"text":"decimal";
+        input.inputMode=mode;
+        input.setAttribute("inputmode",mode);
         input.setAttribute("autocapitalize","off");
         input.spellcheck=false;
       }
