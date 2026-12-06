@@ -133,9 +133,12 @@
   setTimeout(tick,0);
 })();
 
-/* Дополнительные материалы по математике. */
+/* Дополнительные материалы. */
 (function(){
-  const script=document.createElement("script");
-  script.src="math6-percent.js";
-  document.head.appendChild(script);
+  ["math6-percent.js","hist-revolutions.js"].forEach(src=>{
+    const script=document.createElement("script");
+    script.src=src;
+    script.async=false;
+    document.head.appendChild(script);
+  });
 })();
