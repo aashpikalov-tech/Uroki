@@ -135,7 +135,7 @@
 
 /* Дополнительные материалы. */
 (function(){
-  ["eng-social.js","eng-polina-irregular.js","math6-percent.js","hist-revolutions.js"].forEach(src=>{
+  ["eng-social.js","eng-polina-irregular.js","math6-percent.js","hist-revolutions.js","hist-petr.js"].forEach(src=>{
     const script=document.createElement("script");
     script.src=src;
     script.async=false;
