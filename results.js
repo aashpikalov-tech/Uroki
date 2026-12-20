@@ -53,7 +53,7 @@
     }else{
       const body=rows.slice(0,200).map(r=>{
         const first=Number(r.first)||0, leaves=Number(r.leaves)||0;
-        return `<tr><td style="white-space:nowrap">${esc(hFmtDate(r.ts))}</td><td><b>${esc(titleFor(r.testId,r))}</b><br><span class="hsum">${esc(r.total||0)} вопр.</span></td><td>${esc(r.label||"Все вопросы")}</td><td class="${first===best?"best":""}" style="white-space:nowrap"><b>${first}%</b></td><td>${Number(r.err)||0}</td><td>${time(r.sec)}</td><td${leaves?' style="color:var(--bad);font-weight:800"':""}>${r.leaves==null?"—":leaves+" / "+(Number(r.tout)||0)}</td></tr>`;
+        return `<tr><td style="white-space:nowrap">${esc(hFmtDate(r.ts))}</td><td><b>${esc(titleFor(r.testId,r))}</b><br><span class="hsum">${esc(r.total||0)} вопр.</span></td><td>${esc(r.label||"Все вопросы")}</td><td class="${first===best?'best':''}" style="white-space:nowrap"><b>${first}%</b></td><td>${Number(r.err)||0}</td><td>${time(r.sec)}</td><td${leaves?' style="color:var(--bad);font-weight:800"':''}>${r.leaves==null?"—":r.leaves+" / "+(Number(r.tout)||0)}</td></tr>`;
       }).join("");
       box.innerHTML=`<div class="card"><p class="hsum" style="margin:0">${activeFilter==="all"?"Пройдено до конца":"Показано прохождений"}: <b>${plural(rows.length,["раз","раза","раз"])}</b> · тестов: <b>${new Set(rows.map(r=>r.testId)).size}</b> · лучший результат <b>${best}%</b> · средний <b>${avg}%</b></p></div>${filter}<div class="card" style="margin-top:14px"><div style="overflow-x:auto"><table style="min-width:980px"><thead><tr><th>Дата</th><th>Тест</th><th>Раздел / режим</th><th>С первого раза</th><th>Ошибок</th><th>Время</th><th>Уходы / ⏱</th></tr></thead><tbody>${body}</tbody></table></div>${rows.length>200?'<p class="foot">Показаны последние 200 прохождений.</p>':""}</div>`;
     }
@@ -79,7 +79,7 @@
   function btoaUtf8(s){return btoa(unescape(encodeURIComponent(s)));}
   function atobUtf8(s){return decodeURIComponent(escape(atob(s.replace(/\n/g,""))));}
   async function syncResult(rec){
-    if(typeof GH_RESULTS_TOKEN==="undefined"||!GH_RESULTS_TOKEN||!rec.child) return;
+    if(typeof GH_RESULTS_TOKEN!=="undefined"||!GH_RESULTS_TOKEN||!rec.child) return;
     const path="results/"+rec.child+".json";
     try{
       let list=[],sha=null;
@@ -135,7 +135,7 @@
 
 /* Дополнительные материалы. */
 (function(){
-  ["eng-social.js","math6-percent.js","hist-revolutions.js"].forEach(src=>{
+  ["eng-social.js","eng-polina-irregular.js","math6-percent.js","hist-revolutions.js"].forEach(src=>{
     const script=document.createElement("script");
     script.src=src;
     script.async=false;
