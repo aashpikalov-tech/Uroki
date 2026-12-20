@@ -79,7 +79,7 @@
   function btoaUtf8(s){return btoa(unescape(encodeURIComponent(s)));}
   function atobUtf8(s){return decodeURIComponent(escape(atob(s.replace(/\n/g,""))));}
   async function syncResult(rec){
-    if(typeof GH_RESULTS_TOKEN!=="undefined"||!GH_RESULTS_TOKEN||!rec.child) return;
+    if(typeof GH_RESULTS_TOKEN==="undefined"||!GH_RESULTS_TOKEN||!rec.child) return;
     const path="results/"+rec.child+".json";
     try{
       let list=[],sha=null;
