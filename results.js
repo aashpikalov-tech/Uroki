@@ -60,7 +60,7 @@
     const note=syncOn?"Прохождения сохраняются в этом браузере; доступные синхронизированные записи также показаны.":"Прохождения сохраняются в этом браузере на этом устройстве. Автоматическая синхронизация между разными устройствами сейчас не настроена.";
     box.insertAdjacentHTML("beforeend",`<p class="foot">${note}</p>`);
     const select=document.getElementById("urokiResultsFilter");
-    if(select) select.onchange=()=>{activeFilter=select.value;lastSignature="";draw(child);};
+    if(select)select.onchange=()=>{activeFilter=select.value;lastSignature="";draw(child);};
   }
 
   function loadRemote(child){
@@ -71,7 +71,7 @@
     loading[child]=true;
     fetch("https://raw.githubusercontent.com/"+GH_RESULTS_REPO+"/main/results/"+child+".json?ts="+Date.now())
       .then(r=>r.ok?r.json():[])
-      .then(list=>{remote[child]=(Array.isArray(list)?list:[]).map(r=>Object.assign({},r,{testId:r.testId||"",testTitle:titleFor(r.testId,r),child:child,source:"remote"}));lastSignature="";})
+      .then(list=>{remote[child]=(Array.isArray(list)?list:[]).map(r=>Object.assign({},r,{testId:r.testId||"",testTitle:titleFor(id,rec),child:child,source:"remote"}));lastSignature="";})
       .catch(()=>{remote[child]=[];lastSignature="";})
       .finally(()=>{loading[child]=false;draw(child);});
   }
@@ -86,7 +86,7 @@
       const get=await fetch("https://api.github.com/repos/"+GH_RESULTS_REPO+"/contents/"+path,{headers:{Authorization:"Bearer "+GH_RESULTS_TOKEN,Accept:"application/vnd.github+json"}});
       if(get.ok){const data=await get.json();sha=data.sha;try{list=JSON.parse(atobUtf8(data.content))||[];}catch(e){list=[];}}
       else if(get.status!==404)return;
-      if(!list.some(r=>keyOf(r)===keyOf(rec))) list.push(rec);
+      if(!list.some(r=>keyOf(r)===keyOf(rec))) list.push(r);
       if(list.length>500)list=list.slice(-500);
       await fetch("https://api.github.com/repos/"+GH_RESULTS_REPO+"/contents/"+path,{method:"PUT",headers:{Authorization:"Bearer "+GH_RESULTS_TOKEN,Accept:"application/vnd.github+json"},body:JSON.stringify({message:"Результат: "+rec.testTitle+" — "+rec.first+"%",content:btoaUtf8(JSON.stringify(list,null,1)),...(sha?{sha}:{})})});
     }catch(e){/* Локальная запись уже сохранена. */}
@@ -135,7 +135,7 @@
 
 /* Дополнительные материалы. */
 (function(){
-  ["eng-social.js","eng-polina-irregular.js","math6-percent.js","hist-revolutions.js","hist-petr.js"].forEach(src=>{
+  ["eng-social.js","eng-polina-irregular.js","math6-percent.js","hist-revolutions.js","hist-petr.js","hist-polina-migration.js"].forEach(src=>{
     const script=document.createElement("script");
     script.src=src;
     script.async=false;
