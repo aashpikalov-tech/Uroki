@@ -1,4 +1,4 @@
-/* ===================== САША · АНГЛИЙСКИЙ: СОЦИАЛЬНЫЕ ПРОБЛЕМЫ ===================== */
+/* ===================== САША · АНГЛИЙСКИЙ: СЛОВАРНЫЕ ТЕСТЫ ===================== */
 (function(){
   const id="social-problems";
   if(ITEMS[id]) return;
@@ -48,7 +48,37 @@
     ]
   };
 
-  /* Для этого теста оба направления и письменный ввод обязательны.
+  const cultureId="sasha-culture-vocab";
+  if(!ITEMS[cultureId]){
+    folder.children.unshift(cultureId);
+    PARENT[cultureId]="sasha-english";
+    ITEMS[cultureId]={
+      type:"vocab", hard:true, emoji:"🎭",
+      title:"Культура и традиции",
+      desc:"17 слов: performing arts, mystical, legend, freedom of expression и другие",
+      words:[
+        {n:1,en:"performing arts",ru:"сценическое искусство",acc:["performing arts","the performing arts"]},
+        {n:2,en:"mystical",ru:"мистический",acc:["mystical"]},
+        {n:3,en:"legend",ru:"легенда",acc:["legend"]},
+        {n:4,en:"spiritual tradition",ru:"духовная традиция",acc:["spiritual tradition"]},
+        {n:5,en:"muddy",ru:"грязный",acc:["muddy"]},
+        {n:6,en:"loyal/faithful",ru:"верный, преданный",acc:["loyal","faithful","loyal/faithful","faithful/loyal","loyal or faithful","faithful or loyal"]},
+        {n:7,en:"fan",ru:"фанат",acc:["fan"]},
+        {n:8,en:"massage",ru:"массаж",acc:["massage"]},
+        {n:9,en:"wander",ru:"бродить",acc:["wander"]},
+        {n:10,en:"familiar",ru:"знакомый",acc:["familiar"]},
+        {n:11,en:"unfamiliar",ru:"незнакомый",acc:["unfamiliar"]},
+        {n:12,en:"stage",ru:"сцена",acc:["stage"]},
+        {n:13,en:"promote",ru:"продвигать",acc:["promote"]},
+        {n:14,en:"freedom of expression",ru:"свобода выражения мнения",acc:["freedom of expression"]},
+        {n:15,en:"principles",ru:"принципы",acc:["principles"]},
+        {n:16,en:"respect",ru:"уважать",acc:["respect"]},
+        {n:17,en:"recover from",ru:"восстанавливаться",acc:["recover from","recover"]}
+      ]
+    };
+  }
+
+  /* В сложных тестах оба направления и письменный ввод обязательны.
      Остальные словарные тесты сохраняют обычные настройки. */
   const baseOpenTest=openTest;
   const dirLabel=$("dirLabel"), dirOpts=$("dirOpts"), modeOpts=$("modeOpts");
