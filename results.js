@@ -125,7 +125,7 @@
     if(!def){lastSignature="";activeFilter="all";return;}
     loadRemote(def.child);
     const sig=signature(def.child);
-    if(sig!==lastSignature){lastSignature=sig;draw(child);}
+    if(sig!==lastSignature){lastSignature=sig;draw(def.child);}
   }
   window.addEventListener("hashchange",()=>setTimeout(tick,0));
   setInterval(tick,500);
