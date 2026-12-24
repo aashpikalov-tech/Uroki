@@ -125,7 +125,7 @@
     if(!def){lastSignature="";activeFilter="all";return;}
     loadRemote(def.child);
     const sig=signature(def.child);
-    if(sig!==lastSignature){lastSignature=sig;draw(def.child);}
+    if(sig!==lastSignature){lastSignature=sig;draw(child);}
   }
   window.addEventListener("hashchange",()=>setTimeout(tick,0));
   setInterval(tick,500);
@@ -135,7 +135,7 @@
 
 /* Дополнительные материалы. */
 (function(){
-  ["eng-social.js","eng-polina-irregular.js","math6-percent.js","hist-revolutions.js","hist-petr.js","hist-polina-migration.js"].forEach(src=>{
+  ["eng-social.js","eng-polina-irregular.js","eng-polina-irregular-81-101.js","math6-percent.js","hist-revolutions.js","hist-petr.js","hist-polina-migration.js"].forEach(src=>{
     const script=document.createElement("script");
     script.src=src;
     script.async=false;
